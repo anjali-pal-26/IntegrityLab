@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Scan #{{ scan.id }}</h2>
+  <p>Folder: <code>{{ scan.root }}</code><br>
+     Time: {{ scan.scanned_at }} | Files scanned: {{ scan.total_files }} |
+     Changes: <strong class="{{ 'bad' if scan.changes_count else 'ok' }}">{{ scan.changes_count }}</strong></p>
+  {% include "_alert_table.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+<table>
+  <tr><th>Time</th><th>Severity</th><th>Change</th><th>File</th><th>Old hash</th><th>New hash</th></tr>
+  {% for a in alerts %}
+  <tr>
+    <td>{{ a.detected_at }}</td>
+    <td><span class="badge {{ a.severity|lower }}">{{ a.severity }}</span></td>
+    <td>{{ a.change }}</td>
+    <td class="mono">{{ a.path }}</td>
+    <td class="mono" title="{{ a.old_hash or '' }}">{{ (a.old_hash or '-')[:12] }}</td>
+    <td class="mono" title="{{ a.new_hash or '' }}">{{ (a.new_hash or '-')[:12] }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No changes detected. All files match the baseline.</td></tr>
+  {% endfor %}
+</table>

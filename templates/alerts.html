@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>All alerts</h2>
+  <p>Filter:
+    <a href="{{ url_for('alerts') }}">All</a> |
+    <a href="{{ url_for('alerts', severity='High') }}">High</a> |
+    <a href="{{ url_for('alerts', severity='Medium') }}">Medium</a> |
+    <a href="{{ url_for('alerts', severity='Low') }}">Low</a>
+    {% if severity %}(showing {{ severity }}){% endif %}
+  </p>
+  {% include "_alert_table.html" %}
+</section>
+{% endblock %}
